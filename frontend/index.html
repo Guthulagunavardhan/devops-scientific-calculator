@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Scientific Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Scientific Calculator</h1>
+
+<div class="calculator">
+
+<input id="num1" type="number" placeholder="Enter number">
+
+<input id="num2" type="number" placeholder="Second number (optional)">
+
+<select id="operation">
+
+<option value="add">Add (+)</option>
+<option value="subtract">Subtract (-)</option>
+<option value="multiply">Multiply (×)</option>
+<option value="divide">Divide (÷)</option>
+
+<option value="power">Power (xʸ)</option>
+<option value="sqrt">Square Root (√)</option>
+
+<option value="sin">Sin</option>
+<option value="cos">Cos</option>
+<option value="tan">Tan</option>
+
+<option value="log">Log</option>
+<option value="exp">eˣ</option>
+
+</select>
+
+<button onclick="calculate()">Calculate</button>
+
+<h2 id="result"></h2>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
