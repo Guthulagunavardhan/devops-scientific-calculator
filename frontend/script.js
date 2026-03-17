@@ -4,7 +4,7 @@ async function calculate() {
     const num2 = document.getElementById("num2").value
     const operation = document.getElementById("operation").value
 
-    const response = await fetch("http://localhost:5000/calculate", {
+    const response = await fetch("http://40.192.110.38:5000/calculate", {
 
         method: "POST",
 
