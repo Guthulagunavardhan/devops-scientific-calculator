@@ -1,10 +1,16 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 import math
+import os
 
 app = Flask(__name__)
 CORS(app)
 
+# 📁 Path to frontend folder
+FRONTEND_FOLDER = os.path.join(os.getcwd(), "frontend")
+
+
+# ===================== API =====================
 @app.route("/calculate", methods=["POST"])
 def calculate():
 
@@ -62,10 +68,20 @@ def calculate():
         return jsonify({"error": str(e)})
 
 
+# ===================== FRONTEND =====================
+
+# Serve index.html
 @app.route("/")
-def home():
-    return "Scientific Calculator Backend Running"
+def serve_index():
+    return send_from_directory(FRONTEND_FOLDER, "index.html")
 
 
+# Serve static files (css, js)
+@app.route("/<path:path>")
+def serve_static(path):
+    return send_from_directory(FRONTEND_FOLDER, path)
+
+
+# ===================== RUN =====================
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
